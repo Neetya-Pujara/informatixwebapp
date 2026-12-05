@@ -20,10 +20,14 @@ The public website plus the student platform (Attend, Practice, Learn, News, My 
 2. Save the database password somewhere safe.
 
 ### 2. Create the database
-In Supabase → **SQL Editor** → New query, paste and run each file **in this order**:
+Run these three files **in this order**, one at a time. Paste the file's **contents**, not its name:
 1. `supabase/migrations/0001_schema.sql` (tables, security rules, points logic)
 2. `supabase/migrations/0002_storage.sql` (photo storage)
 3. `supabase/seed.sql` (optional: default sign-up questions and starter badges)
+
+For each file: open it on GitHub → click **Copy raw file** (top right of the code) → Supabase → **SQL Editor** → **New query** → paste → **Run**. Wait for "Success. No rows returned" before the next file. Run each file only once.
+
+When creating the project, keep the **Data API on**, use the **public schema**, and leave **automatically expose new tables** and **automatic RLS** on.
 
 ### 3. Set up sign-in
 In Supabase → **Authentication**:
