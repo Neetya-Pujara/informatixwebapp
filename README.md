@@ -44,10 +44,13 @@ In Supabase → **Authentication**:
 - **URL Configuration:** skip for now. You'll fill it in after deploying (end of step 6), once you know the site's address.
 
 **Google sign-in:**
-1. In [Google Cloud Console](https://console.cloud.google.com) → APIs & Services → Credentials → Create OAuth client ID → *Web application*.
-2. Authorized redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback` (shown in Supabase → Authentication → Providers → Google).
-3. Paste the Client ID and Secret into Supabase → Providers → Google and enable it.
-4. In the OAuth consent screen, publish the app (otherwise only test users can sign in).
+1. In [Google Cloud Console](https://console.cloud.google.com), create a project, then go to **Google Auth Platform** (APIs & Services → OAuth consent screen) and set it up:
+   - **Audience: External**. "Internal" only allows accounts from your own Google Workspace organisation, which would block students' personal and school accounts.
+   - App name `Informatix Girls`, support and developer contact email `informatixgirls@gmail.com`.
+   - Data access / scopes: only `email`, `profile` and `openid`. These are basic scopes, so no long Google review is needed.
+2. **Clients → Create client → Web application.** Authorized redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback` (copy it from Supabase → Authentication → Providers → Google).
+3. Paste the Client ID and Client Secret into Supabase → Authentication → Providers → Google and enable it.
+4. **Audience → Publish app** (move it from *Testing* to *In production*). In Testing mode only up to 100 listed test users can sign in.
 
 ### 4. Email (important)
 Supabase's built-in email only sends a handful of emails per hour. That's enough for testing, **not for a real cohort**.
