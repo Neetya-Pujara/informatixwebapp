@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { erro
       <div className="relative w-full max-w-md rounded-3xl border-2 border-purple bg-white p-8 shadow-hard-lime">
         <h1 className="font-display text-3xl font-bold">Sign up or log in</h1>
         <p className="mb-6 mt-2 text-sm text-dusty">
-          Continue with Google, or enter your email and we&apos;ll send you a verification code. No password needed.
+          Continue with Google, or enter your email and we&apos;ll send you a sign-in link. No password needed.
         </p>
         <LoginForm initialError={searchParams.error ? 'Sign-in did not finish. Please try again.' : undefined} />
       </div>

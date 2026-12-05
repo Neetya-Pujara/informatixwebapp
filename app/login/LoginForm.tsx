@@ -35,19 +35,21 @@ export function LoginForm({ initialError }: { initialError?: string }) {
     setBusy(true);
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { shouldCreateUser: true },
+      // The email may contain a sign-in link (Supabase's default email) or a code
+      // (custom template). The link comes back to /auth/callback; the code is typed below.
+      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
     setBusy(false);
     if (error) {
       setError(
         error.status === 429
-          ? 'Too many codes requested. Please wait a few minutes and try again.'
-          : 'We could not send a code to that address. Check it and try again.',
+          ? 'Too many emails requested. Please wait a few minutes and try again.'
+          : 'We could not send an email to that address. Check it and try again.',
       );
       return;
     }
     setStep('code');
-    setInfo(`We sent a code to ${email.trim()}. It can take a minute to arrive, so check your spam folder too.`);
+    setInfo(`We sent an email to ${email.trim()}. Click the sign-in link in it (open it on this device), or enter the code if it has one. It can take a minute to arrive, so check your spam folder too.`);
   }
 
   async function verify(e: React.FormEvent) {
@@ -90,7 +92,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
                 value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
             </div>
             <button type="submit" disabled={busy} className="btn-primary w-full">
-              {busy ? 'Sending…' : 'Send me a code'}
+              {busy ? 'Sending…' : 'Email me a sign-in link'}
             </button>
           </form>
         </>

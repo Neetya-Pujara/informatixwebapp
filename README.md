@@ -35,7 +35,7 @@ When creating the project, keep the **Data API on**, use the **public schema**, 
 In Supabase → **Authentication**:
 
 - **Sign In / Providers → Email:** keep it enabled.
-- **Emails → Templates:** students sign in with a code, not a link. In both the **Confirm signup** and **Magic Link** templates, replace the body with something like:
+- **Emails:** sign-in works with Supabase's default email, which contains a sign-in **link** (students should open it on the same device they requested it from). Supabase only lets you edit templates after you set up custom SMTP (step 4). Once you have, you can switch to a typed code, which works across devices. In both the **Confirm signup** and **Magic Link** templates, replace the body with something like:
   ```html
   <h2>Your Informatix Girls code</h2>
   <p>Enter this code to sign in: <strong style="font-size:24px">{{ .Token }}</strong></p>
@@ -51,7 +51,11 @@ In Supabase → **Authentication**:
 4. In the OAuth consent screen, publish the app (otherwise only test users can sign in).
 
 ### 4. Email (important)
-Supabase's built-in email only sends a handful of emails per hour. That's enough for testing, **not for a real cohort**. For launch:
+Supabase's built-in email only sends a handful of emails per hour. That's enough for testing, **not for a real cohort**.
+
+**Now, without a domain: Gmail SMTP.** In Supabase → Authentication → Emails → **SMTP Settings**: host `smtp.gmail.com`, port `465`, username `informatixgirls@gmail.com`, password = a Gmail **app password** (Google Account → turn on 2-Step Verification → Security → App passwords), sender email the same Gmail address, sender name `Informatix Girls`. Gmail allows roughly 500 emails a day. This also unlocks editing the email templates (step 3).
+
+**Later, with a domain:**
 1. Buy a domain (e.g. `informatixgirls.ca`) and verify it in [Resend](https://resend.com).
 2. In Supabase → Authentication → Emails → **SMTP Settings**, enable custom SMTP with Resend's SMTP details. Sign-in codes then go through Resend.
 3. Set `RESEND_API_KEY` and `EMAIL_FROM` in Vercel (step 6) so the app's own emails (contest invitations, certificate approvals) are sent.
