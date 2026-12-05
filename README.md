@@ -41,8 +41,7 @@ In Supabase → **Authentication**:
   <p>Enter this code to sign in: <strong style="font-size:24px">{{ .Token }}</strong></p>
   <p>It expires in 1 hour. If you didn't ask for it, you can ignore this email.</p>
   ```
-- **URL Configuration:** set *Site URL* to your Vercel address (step 6), and add these *Redirect URLs*:
-  `https://YOUR-SITE.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`
+- **URL Configuration:** skip for now. You'll fill it in after deploying (end of step 6), once you know the site's address.
 
 **Google sign-in:**
 1. In [Google Cloud Console](https://console.cloud.google.com) → APIs & Services → Credentials → Create OAuth client ID → *Web application*.
@@ -80,7 +79,11 @@ To remove an admin: `delete from public.admins where email = 'admin@example.com'
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase → Project Settings → API)
    - `NEXT_PUBLIC_SITE_URL` (e.g. `https://informatixwebapp.vercel.app`)
    - `RESEND_API_KEY`, `EMAIL_FROM` (optional until step 4 is done)
-3. Deploy. Copy the address into Supabase's URL Configuration (step 3).
+3. Deploy. Vercel gives you an address like `https://informatixwebapp.vercel.app`.
+4. **Connect the address to Supabase** (sign-in links won't work until you do). In Supabase → Authentication → **URL Configuration**:
+   - *Site URL*: your Vercel address, e.g. `https://informatixwebapp.vercel.app`
+   - *Redirect URLs*: add `https://informatixwebapp.vercel.app/auth/callback` (and `http://localhost:3000/auth/callback` if you'll run the site on your own computer)
+5. If the address differs from what you put in `NEXT_PUBLIC_SITE_URL`, update that variable in Vercel and redeploy.
 
 When you get a domain, add it in Vercel → Domains, then update `NEXT_PUBLIC_SITE_URL` and the Supabase URLs.
 
