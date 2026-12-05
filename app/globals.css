@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-cream text-purple antialiased; }
+  body { @apply font-sans; }
+  h1, h2, h3, h4 { @apply font-display; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-pink; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-pink text-white shadow-[4px_4px_0_0_#2D1B4D] hover:translate-x-[2px] hover:translate-y-[2px]
+      hover:shadow-[2px_2px_0_0_#2D1B4D];
+  }
+  .btn-primary-lime {
+    @apply btn bg-pink text-white shadow-[4px_4px_0_0_#D4FF5A] hover:translate-x-[2px] hover:translate-y-[2px]
+      hover:shadow-[2px_2px_0_0_#D4FF5A];
+  }
+  .btn-outline {
+    @apply btn border-2 border-purple bg-white text-purple hover:bg-purple hover:text-cream;
+  }
+  .btn-outline-light {
+    @apply btn border-2 border-cream/80 text-cream hover:bg-cream hover:text-purple;
+  }
+  .btn-sm { @apply px-4 py-2 text-sm; }
+  .btn-danger { @apply btn border-2 border-red-700 bg-white text-red-700 hover:bg-red-700 hover:text-white; }
+
+  .card { @apply rounded-3xl border-2 border-purple bg-white p-6 shadow-hard; }
+  .card-flat { @apply rounded-3xl border-2 border-purple/15 bg-white p-6; }
+
+  .pill { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold; }
+  .pill-lime { @apply pill bg-lime text-purple; }
+  .pill-pink { @apply pill bg-pink-soft text-pink-deep; }
+  .pill-sun { @apply pill bg-sun text-purple; }
+  .pill-purple { @apply pill bg-purple text-cream; }
+  .pill-gray { @apply pill bg-purple/10 text-dusty; }
+
+  .link { @apply font-bold text-pink-deep underline-offset-4 hover:underline; }
+
+  .label { @apply mb-1 block text-sm font-bold text-purple; }
+  .input {
+    @apply w-full rounded-2xl border-2 border-purple/20 bg-white px-4 py-3 text-purple placeholder:text-dusty/60
+      focus:border-pink focus:outline-none;
+  }
+  .help { @apply mt-1 text-sm text-dusty; }
+
+  .h1 { @apply font-display text-4xl font-bold leading-tight md:text-5xl; }
+  .h2 { @apply font-display text-3xl font-bold md:text-4xl; }
+  .lead { @apply text-lg leading-relaxed text-dusty; }
+}
