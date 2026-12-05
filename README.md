@@ -27,6 +27,8 @@ Run these three files **in this order**, one at a time. Paste the file's **conte
 
 For each file: open it on GitHub → click **Copy raw file** (top right of the code) → Supabase → **SQL Editor** → **New query** → paste → **Run**. Wait for "Success. No rows returned" before the next file. Run each file only once.
 
+Supabase may warn that the query contains **destructive operations**. That's expected: it flags any query containing words like `revoke` or `delete`. Here `revoke` removes permissions students shouldn't have, and `delete` only appears inside functions that run later. On a new project nothing can be lost, so confirm and run.
+
 When creating the project, keep the **Data API on**, use the **public schema**, and leave **automatically expose new tables** and **automatic RLS** on.
 
 ### 3. Set up sign-in
