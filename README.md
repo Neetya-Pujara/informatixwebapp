@@ -48,9 +48,11 @@ In Supabase → **Authentication**:
    - **Audience: External**. "Internal" only allows accounts from your own Google Workspace organisation, which would block students' personal and school accounts.
    - App name `Informatix Girls`, support and developer contact email `informatixgirls@gmail.com`.
    - Data access / scopes: only `email`, `profile` and `openid`. These are basic scopes, so no long Google review is needed.
-2. **Clients → Create client → Web application.** Authorized redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback` (copy it from Supabase → Authentication → Providers → Google).
-3. Paste the Client ID and Client Secret into Supabase → Authentication → Providers → Google and enable it.
-4. **Audience → Publish app** (move it from *Testing* to *In production*). In Testing mode only up to 100 listed test users can sign in.
+2. **Clients → Create client → Web application.** Under **Authorized redirect URIs** add Supabase's callback, e.g. `https://YOUR-PROJECT.supabase.co/auth/v1/callback` (copy the exact address from Supabase → Authentication → Providers → Google). This is the only place this link goes. Leave "Authorized JavaScript origins" empty.
+3. Paste the Client ID and Client Secret into Supabase → Authentication → Providers → Google and switch the provider on.
+4. **Leave the app in Testing for now.** Under **Audience → Test users**, add yourself and your team (up to 100). Google sign-in works for them; everyone else can use the email link. You can't publish yet because Google asks for a homepage and privacy policy link, which only exist after deploying. You'll publish at the end of step 6.
+
+> There are two different callback links. **Supabase's** (`…supabase.co/auth/v1/callback`) goes only in Google Cloud (above). **Your site's** (`…vercel.app/auth/callback`) goes only in Supabase's URL Configuration (step 6).
 
 ### 4. Email (important)
 Supabase's built-in email only sends a handful of emails per hour. That's enough for testing, **not for a real cohort**.
@@ -87,6 +89,11 @@ To remove an admin: `delete from public.admins where email = 'admin@example.com'
    - *Site URL*: your Vercel address, e.g. `https://informatixwebapp.vercel.app`
    - *Redirect URLs*: add `https://informatixwebapp.vercel.app/auth/callback` (and `http://localhost:3000/auth/callback` if you'll run the site on your own computer)
 5. If the address differs from what you put in `NEXT_PUBLIC_SITE_URL`, update that variable in Vercel and redeploy.
+6. **Publish Google sign-in.** Check that the homepage and `/privacy` page load (read the privacy page first; parents will see it). Then in Google Cloud → Google Auth Platform:
+   - **Branding:** homepage `https://informatixwebapp.vercel.app`, privacy policy `https://informatixwebapp.vercel.app/privacy`, authorized domain `informatixwebapp.vercel.app`. Don't upload a logo yet: a logo makes Google require a full brand verification.
+   - **Audience → Publish app.**
+
+   If Google refuses the `vercel.app` address and asks you to prove you own the domain, keep Google sign-in in Testing until you have your own domain (verify it in Google Search Console, then use it here). Email sign-in works for everyone meanwhile.
 
 When you get a domain, add it in Vercel → Domains, then update `NEXT_PUBLIC_SITE_URL` and the Supabase URLs.
 
