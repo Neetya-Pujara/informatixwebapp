@@ -81,7 +81,7 @@ export default async function StudentDetail({ params, searchParams }: { params: 
         <h2 className="font-display text-xl font-bold">Badges</h2>
         <ul className="flex flex-wrap gap-2">
           {badges.map((b) => (
-            <li key={b.badge_id} className="flex items-center gap-2 rounded-full border-2 border-purple px-3 py-1 text-sm font-bold">
+            <li key={b.badge_id} className="flex items-center gap-2 rounded-full border border-violet-line px-3 py-1 text-sm font-bold">
               {b.badges?.icon} {b.badges?.name}
               <form action={revokeBadge}>
                 <input type="hidden" name="user_id" value={s.id} />
@@ -105,7 +105,7 @@ export default async function StudentDetail({ params, searchParams }: { params: 
         </form>
       </section>
 
-      <section className="rounded-3xl border-2 border-red-700/30 bg-red-50 p-6">
+      <section className="rounded-2xl border-2 border-red-700/30 bg-red-50 p-6">
         <h2 className="font-display text-xl font-bold text-red-800">Delete account data</h2>
         <p className="mt-1 text-sm text-red-900/80">
           Removes this student&apos;s profile, points, badges and progress. To also remove their sign-in, delete the user in Supabase

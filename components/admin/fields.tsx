@@ -1,25 +1,25 @@
 import { cx } from '@/lib/utils';
 
-type Base = { name: string; label: string; help?: string; required?: boolean; className?: string };
+type Base = { name: string; label: string; help?: string; required?: boolean; className?: string; id?: string };
 
-export function Text({ name, label, help, required, className, defaultValue, type = 'text', placeholder, maxLength }:
+export function Text({ name, label, help, required, className, defaultValue, type = 'text', placeholder, maxLength, id = name }:
   Base & { defaultValue?: string | number | null; type?: string; placeholder?: string; maxLength?: number }) {
   return (
     <div className={className}>
-      <label htmlFor={name} className="label">{label}{required && ' *'}</label>
-      <input id={name} name={name} type={type} required={required} defaultValue={defaultValue ?? ''}
+      <label htmlFor={id} className="label">{label}{required && ' *'}</label>
+      <input id={id} name={name} type={type} required={required} defaultValue={defaultValue ?? ''}
         placeholder={placeholder} maxLength={maxLength} className="input" />
       {help && <p className="help">{help}</p>}
     </div>
   );
 }
 
-export function TextArea({ name, label, help, required, className, defaultValue, rows = 4 }:
+export function TextArea({ name, label, help, required, className, defaultValue, rows = 4, id = name }:
   Base & { defaultValue?: string | null; rows?: number }) {
   return (
     <div className={className}>
-      <label htmlFor={name} className="label">{label}{required && ' *'}</label>
-      <textarea id={name} name={name} rows={rows} required={required} defaultValue={defaultValue ?? ''} className="input" />
+      <label htmlFor={id} className="label">{label}{required && ' *'}</label>
+      <textarea id={id} name={name} rows={rows} required={required} defaultValue={defaultValue ?? ''} className="input" />
       {help && <p className="help">{help}</p>}
     </div>
   );

@@ -42,9 +42,9 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
       {pending.length === 0 ? (
         <p className="card-flat text-dusty">Nothing to review.</p>
       ) : (
-        <div className="overflow-x-auto rounded-3xl border-2 border-purple bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-violet-line bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-purple text-cream">
+            <thead className="bg-night text-white">
               <tr><th className="p-3">Student</th><th className="p-3">Email</th><th className="p-3">Course</th><th className="p-3">Requested</th><th className="p-3">Decision</th></tr>
             </thead>
             <tbody>
@@ -74,7 +74,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: SP
       {done.length > 0 && (
         <>
           <h2 className="mb-3 mt-12 font-display text-2xl font-bold">Decided</h2>
-          <div className="overflow-x-auto rounded-3xl border-2 border-purple/15 bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-violet-line bg-white">
             <table className="w-full text-left text-sm">
               <thead className="bg-purple/5"><tr><th className="p-3">Student</th><th className="p-3">Course</th><th className="p-3">Decision</th><th className="p-3">Change</th></tr></thead>
               <tbody>

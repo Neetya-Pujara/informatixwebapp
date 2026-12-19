@@ -22,15 +22,15 @@ export default async function OnboardingPage() {
 
   return (
     <main className="min-h-screen bg-cream">
-      <header className="border-b-2 border-purple bg-cream">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Logo />
-          <form action="/auth/signout" method="post"><button className="text-sm font-bold text-dusty hover:text-purple">Sign out</button></form>
+      <header className="bg-night text-white">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+          <Logo light label="Informatix Garden" />
+          <form action="/auth/signout" method="post"><button className="rounded-xl border border-white/25 px-3.5 py-2 text-sm font-semibold hover:bg-white/10">Log out</button></form>
         </div>
       </header>
       <div className="mx-auto max-w-3xl px-4 py-10">
-        <span className="pill-lime">Almost there</span>
-        <h1 className="h1 mt-3">Tell us a bit about you</h1>
+        <span className="pill-pink">Step 2 of 2 · About you</span>
+        <h1 className="h1 mt-3">Tell us about you</h1>
         <p className="lead mb-8 mt-2">It takes about two minutes. Fields marked * are required.</p>
         <OnboardingForm
           email={user.email ?? ''}

@@ -30,7 +30,7 @@ export default async function AdminHome() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {tiles.map((t) => (
           <Link key={t.label} href={t.href}
-            className={`rounded-3xl border-2 p-6 transition hover:-translate-y-0.5 ${t.hot ? 'border-pink bg-pink-soft' : 'border-purple bg-white'}`}>
+            className={`rounded-2xl border-2 p-6 transition hover:-translate-y-0.5 ${t.hot ? 'border-pink bg-pink-soft' : 'border-purple bg-white'}`}>
             <p className="font-display text-4xl font-bold">{t.value}</p>
             <p className="mt-1 font-bold text-dusty">{t.label}</p>
           </Link>

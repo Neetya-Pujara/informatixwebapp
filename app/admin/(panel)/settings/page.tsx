@@ -33,6 +33,10 @@ export default async function SettingsPage({ searchParams }: { searchParams: SP 
           <Text name="consent_form_url" label="Parental consent form (Google Drive link)" type="url" defaultValue={s.consent_form_url}
             help="Linked next to the consent checkbox. Set the Drive file to “Anyone with the link can view”." />
         </FormCard>
+        <FormCard title="Website">
+          <Text name="contact_email" label="Contact email shown on the website" type="email" defaultValue={s.contact_email ?? 'informatixgirls@gmail.com'}
+            help="Shown in the footer and in the Volunteer and Support Informatix Girls pop-ups." />
+        </FormCard>
         <SubmitButton>Save settings</SubmitButton>
       </form>
     </div>

@@ -28,9 +28,9 @@ export default async function AdminStudents({ searchParams }: { searchParams: SP
         <input name="q" defaultValue={q} placeholder="Search name, email, city…" className="input" aria-label="Search students" />
         <button className="btn-primary btn-sm">Search</button>
       </form>
-      <div className="overflow-x-auto rounded-3xl border-2 border-purple bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-violet-line bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-purple text-cream">
+          <thead className="bg-night text-white">
             <tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Grade</th><th className="p-3">Location</th><th className="p-3">Points</th><th className="p-3">Level</th><th className="p-3">Joined</th></tr>
           </thead>
           <tbody>

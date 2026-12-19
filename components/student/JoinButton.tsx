@@ -30,7 +30,7 @@ export function JoinButton({ setId, title, deadlineText, count, points, goToDeta
   return (
     <>
       <button type="button" className="btn-primary btn-sm" onClick={() => dialog.current?.showModal()}>I&apos;m in</button>
-      <dialog ref={dialog} className="w-[min(92vw,28rem)] rounded-3xl border-2 border-purple p-0 shadow-hard-lime backdrop:bg-purple/60">
+      <dialog ref={dialog} className="w-[min(92vw,28rem)] rounded-2xl border border-violet-line p-0 shadow-soft backdrop:bg-purple/60">
         <div className="p-7">
           <h2 className="font-display text-2xl font-bold">Ready to commit?</h2>
           <p className="mt-3 text-dusty">

@@ -40,12 +40,11 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-purple p-6 text-cream md:p-8">
-        <div aria-hidden className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-olive" />
+      <section className="relative overflow-hidden rounded-2xl bg-hero-soft p-6 text-cream md:p-8">
         <div className="relative flex flex-wrap items-center gap-6">
-          <Avatar url={profile.avatar_url} first={profile.first_name} last={profile.last_name} size={84} className="border-lime" />
+          <Avatar url={profile.avatar_url} first={profile.first_name} last={profile.last_name} size={84} className="border-pink-hot" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-lime">Welcome back</p>
+            <p className="text-sm font-bold text-pink-light">Welcome back</p>
             <h1 className="font-display text-4xl font-extrabold">{displayName(profile)}</h1>
             <p className="mt-1 text-cream/80">{LEVEL_LABEL[profile.level]} · {profile.points} points</p>
           </div>
@@ -108,7 +107,7 @@ export default async function DashboardPage() {
             {badges.length ? (
               <ul className="mt-3 flex flex-wrap gap-3">
                 {badges.map((b, i) => b.badges && (
-                  <li key={i} className="flex items-center gap-2 rounded-full border-2 border-purple bg-white px-4 py-2 text-sm font-bold" title={b.badges.description}>
+                  <li key={i} className="flex items-center gap-2 rounded-full border border-violet-line bg-white px-4 py-2 text-sm font-bold" title={b.badges.description}>
                     <span aria-hidden className="text-lg">{b.badges.icon}</span>{b.badges.name}
                   </li>
                 ))}
@@ -125,7 +124,7 @@ export default async function DashboardPage() {
             <Leaderboard rows={(boardQ.data ?? []) as LeaderboardRow[]} />
           </section>
 
-          <section aria-labelledby="notifs" className="card-flat">
+          <section id="notifications" aria-labelledby="notifs" className="card-flat">
             <div className="mb-3 flex items-center justify-between">
               <h2 id="notifs" className="font-display text-2xl font-bold">Notifications</h2>
               {hasUnread && <MarkReadButton />}

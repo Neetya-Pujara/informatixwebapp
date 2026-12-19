@@ -1,36 +1,42 @@
+import Link from 'next/link';
 import { requireStudent } from '@/lib/auth';
 import { StudentNav } from '@/components/student/StudentNav';
 import { Logo } from '@/components/Logo';
 import { Avatar } from '@/components/Avatar';
-import { LEVEL_LABEL, displayName } from '@/lib/utils';
+import { LEVEL_LABEL } from '@/lib/utils';
+
+export const metadata = { title: { default: 'Informatix Garden', template: '%s · Informatix Garden' } };
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const { supabase, profile } = await requireStudent();
   const { count: unread } = await supabase
     .from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
+  const n = unread ?? 0;
 
   return (
-    <div className="min-h-screen bg-cream md:flex">
-      <aside className="border-b-2 border-purple bg-purple text-cream md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-b-0">
-        <div className="flex items-center justify-between px-5 py-4 md:block md:py-6">
-          <Logo light href="/dashboard" />
-          <form action="/auth/signout" method="post" className="md:hidden">
-            <button className="text-sm font-bold text-cream/80">Sign out</button>
-          </form>
-        </div>
-        <div className="hidden items-center gap-3 px-5 pb-6 md:flex">
-          <Avatar url={profile.avatar_url} first={profile.first_name} last={profile.last_name} size={48} className="border-lime" />
-          <div className="min-w-0">
-            <p className="truncate font-display text-lg font-bold leading-tight">{displayName(profile)}</p>
-            <p className="text-sm text-lime">{profile.points} pts · {LEVEL_LABEL[profile.level]}</p>
+    <div className="min-h-screen bg-cream">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-night text-white">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-8">
+          <Logo light href="/dashboard" label="Informatix Garden" />
+          <div className="order-2 ml-auto flex items-center gap-2.5 text-xs font-bold lg:order-3">
+            <span className="hidden rounded-full bg-violet px-3 py-1.5 sm:inline">Level: {LEVEL_LABEL[profile.level]}</span>
+            <span className="rounded-full bg-ember px-3 py-1.5 font-mono">{profile.points} pts</span>
+            <Link href="/dashboard#notifications" aria-label={n ? `Notifications, ${n} unread` : 'Notifications'}
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 hover:bg-white/10">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10 21a2 2 0 0 0 4 0" /></svg>
+              {n > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-pink-hot" />}
+            </Link>
+            <Link href="/profile" aria-label="My profile">
+              <Avatar url={profile.avatar_url} first={profile.first_name} last={profile.last_name} size={40} className="border-pink-hot" />
+            </Link>
+            <form action="/auth/signout" method="post">
+              <button className="h-10 rounded-xl border border-white/25 px-3.5 text-[13px] font-semibold hover:bg-white/10">Log out</button>
+            </form>
           </div>
+          <StudentNav unread={n} />
         </div>
-        <StudentNav unread={unread ?? 0} />
-        <form action="/auth/signout" method="post" className="mt-auto hidden px-5 py-6 md:block">
-          <button className="text-sm font-bold text-cream/70 hover:text-cream">Sign out</button>
-        </form>
-      </aside>
-      <main className="min-w-0 flex-1 px-4 py-8 md:px-10 md:py-10">{children}</main>
+      </header>
+      <main className="mx-auto min-w-0 max-w-[1320px] px-4 py-8 sm:px-8 md:py-10">{children}</main>
     </div>
   );
 }

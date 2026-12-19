@@ -46,7 +46,7 @@ export default async function EditCourse({ params, searchParams }: { params: { i
         <h2 className="font-display text-xl font-bold">Lessons ({lessons.length})</h2>
         <p className="-mt-3 text-sm text-dusty">Students unlock lessons in this order. Adding a lesson after students finished the course does not take their completion away.</p>
         {lessons.map((l, i) => (
-          <details key={l.id} className="rounded-2xl border-2 border-purple/10 p-4">
+          <details key={l.id} className="rounded-2xl border border-violet-line p-4">
             <summary className="cursor-pointer font-bold">
               {i + 1}. {l.title} {!youtubeId(l.youtube_url) && <span className="pill-pink ml-2">video link not recognised</span>}
             </summary>

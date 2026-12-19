@@ -23,7 +23,7 @@ export function ContestPanel({ courseId, contestUrl, status, pointsCompletion, p
   }
 
   return (
-    <section className="rounded-3xl border-2 border-purple bg-sun p-6 md:p-8">
+    <section className="rounded-2xl border border-violet-line bg-sun p-6 md:p-8">
       <h2 className="font-display text-2xl font-bold">🏁 Course contest</h2>
       {status === 'completion' || status === 'distinction' ? (
         <div className="mt-3 space-y-2">

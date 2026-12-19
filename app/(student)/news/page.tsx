@@ -25,7 +25,7 @@ export default async function NewsPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={lead.cover_image_url} alt="" className="h-60 w-full rounded-2xl object-cover" />
             ) : (
-              <div aria-hidden className="flex h-60 items-center justify-center rounded-2xl bg-purple font-display text-5xl text-lime">✦</div>
+              <div aria-hidden className="flex h-60 items-center justify-center rounded-2xl bg-hero-soft font-mono text-5xl text-pink-light">✦</div>
             )}
             <div className="flex flex-col justify-center">
               <span className="pill-pink self-start">{lead.category}</span>

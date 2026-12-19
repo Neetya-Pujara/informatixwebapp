@@ -64,7 +64,7 @@ export default async function ProfilePage() {
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {got.map((b) => (
-              <li key={b.id} className="rounded-3xl border-2 border-purple bg-white p-5 text-center shadow-hard">
+              <li key={b.id} className="rounded-2xl border border-violet-line bg-white p-5 text-center shadow-soft">
                 <p className="text-4xl" aria-hidden>{b.icon}</p>
                 <p className="mt-2 font-display text-lg font-bold">{b.name}</p>
                 <p className="text-sm text-dusty">{b.description}</p>
@@ -80,7 +80,7 @@ export default async function ProfilePage() {
           <h2 className="mb-4 font-display text-2xl font-bold">Badges you can unlock</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {locked.map((b) => (
-              <li key={b.id} className="rounded-3xl border-2 border-dashed border-purple/25 bg-white/60 p-5 text-center">
+              <li key={b.id} className="rounded-2xl border-2 border-dashed border-purple/25 bg-white/60 p-5 text-center">
                 <p className="text-4xl opacity-40 grayscale" aria-hidden>{b.icon}</p>
                 <p className="mt-2 font-display text-lg font-bold text-dusty">{b.name}</p>
                 <p className="text-sm font-bold text-pink-deep">{badgeRule(b)}</p>

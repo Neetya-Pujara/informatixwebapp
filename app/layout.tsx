@@ -1,20 +1,25 @@
 import type { Metadata } from 'next';
-import { Baloo_2, Inter } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-baloo' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: { default: 'Informatix Girls', template: '%s · Informatix Girls' },
   description:
-    'Free bootcamps, contests and a community that take girls from zero coding experience to competing confidently in competitive programming. Open across Canada.',
+    'A free, youth-led initiative empowering girls and gender-diverse students in Grades 6–12 across Canada to discover computer science and competitive programming.',
+  openGraph: {
+    title: 'Informatix Girls',
+    description: 'Free workshops, competitions, mentorship and Informatix Garden, our learning platform, for girls and gender-diverse students in Grades 6–12.',
+    images: ['/images/hero-group.jpg'],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${baloo.variable} ${inter.variable}`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

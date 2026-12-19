@@ -11,10 +11,10 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: {
   if (user && isAdmin) redirect('/admin');
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-plum px-4 py-12">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-hero px-4 py-12">
       <Logo light className="mb-2 text-3xl" />
-      <p className="mb-8 text-sm font-bold uppercase tracking-widest text-lime">Admin</p>
-      <div className="w-full max-w-md rounded-3xl border-2 border-purple bg-white p-8 shadow-hard-lime">
+      <p className="mb-8 text-sm font-bold uppercase tracking-widest text-pink-light">Admin</p>
+      <div className="w-full max-w-md rounded-2xl border border-violet-line bg-white p-8 shadow-soft">
         <h1 className="mb-6 font-display text-3xl font-bold">Log in as admin</h1>
         <AdminLoginForm
           initialError={

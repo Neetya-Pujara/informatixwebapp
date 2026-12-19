@@ -39,7 +39,7 @@ export function ImageUpload({ name, label, defaultValue }: { name: string; label
       <div className="flex flex-wrap items-center gap-4">
         {url && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt="" className="h-20 w-32 rounded-xl border-2 border-purple/20 object-cover" />
+          <img src={url} alt="" className="h-20 w-32 rounded-xl border border-violet-line object-cover" />
         )}
         <input ref={ref} type="file" accept={TYPES.join(',')} className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} aria-label={label} />
         <button type="button" className="btn-outline btn-sm" disabled={busy} onClick={() => ref.current?.click()}>
@@ -80,7 +80,7 @@ export function MultiImageUpload({ name, label, defaultValue = [] }: { name: str
         {urls.map((u) => (
           <li key={u} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={u} alt="" className="h-20 w-20 rounded-xl border-2 border-purple/20 object-cover" />
+            <img src={u} alt="" className="h-20 w-20 rounded-xl border border-violet-line object-cover" />
             <button type="button" aria-label="Remove photo" onClick={() => setUrls((x) => x.filter((y) => y !== u))}
               className="absolute -right-2 -top-2 h-6 w-6 rounded-full bg-purple text-xs font-bold text-cream">×</button>
           </li>

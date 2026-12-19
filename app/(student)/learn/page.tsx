@@ -42,7 +42,7 @@ export default async function LearnPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.image_url} alt="" className="mb-4 h-36 w-full rounded-2xl object-cover" />
                 ) : (
-                  <div aria-hidden className="mb-4 flex h-36 items-center justify-center rounded-2xl bg-purple font-display text-4xl font-bold text-lime">{'{ }'}</div>
+                  <div aria-hidden className="mb-4 flex h-36 items-center justify-center rounded-2xl bg-hero-soft font-mono text-4xl font-bold text-pink-light">{'{ }'}</div>
                 )}
                 <div className="flex flex-wrap gap-2">
                   <span className="pill-gray">{p.total} lesson{p.total === 1 ? '' : 's'}</span>

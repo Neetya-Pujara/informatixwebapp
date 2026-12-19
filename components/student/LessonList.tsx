@@ -38,7 +38,7 @@ export function LessonList({ courseId, lessons }: { courseId: string; lessons: L
         const locked = !l.done && i !== firstOpen;
         const isOpen = open === l.id && !locked;
         return (
-          <section key={l.id} className={cx('overflow-hidden rounded-3xl border-2 bg-white', isOpen ? 'border-purple' : 'border-purple/15')}>
+          <section key={l.id} className={cx('overflow-hidden rounded-2xl border-2 bg-white', isOpen ? 'border-purple' : 'border-purple/15')}>
             <button type="button" disabled={locked} onClick={() => setOpen(isOpen ? null : l.id)} aria-expanded={isOpen}
               className="flex w-full items-center gap-4 px-5 py-4 text-left disabled:cursor-not-allowed">
               <span aria-hidden className={cx('flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display font-bold',

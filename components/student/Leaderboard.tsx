@@ -17,7 +17,7 @@ export function Leaderboard({ rows }: { rows: LeaderboardRow[] }) {
               <Avatar url={r.avatar_url} first={first ?? ''} last={last ?? ''} size={32} />
               <span className="min-w-0 flex-1 truncate font-bold">{r.display_name}{r.is_me && ' (you)'}</span>
               <span className="hidden text-xs text-dusty sm:inline">{LEVEL_LABEL[r.level]}</span>
-              <span className="font-display font-bold text-pink-deep">{r.points}</span>
+              <span className="font-mono font-bold text-pink-deep">{r.points}</span>
             </div>
           </li>
         );

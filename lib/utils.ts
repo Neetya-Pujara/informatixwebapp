@@ -51,13 +51,14 @@ export function badgeRule(b: Pick<Badge, 'criteria' | 'threshold'>) {
 
 /** Extract a YouTube video id from the common URL shapes. */
 export function youtubeId(url: string): string | null {
+  const ok = (id: string | null | undefined) => (id && /^[\w-]{6,20}$/.test(id) ? id : null);
   try {
     const u = new URL(url);
     const host = u.hostname.replace(/^www\.|^m\./, '');
-    if (host === 'youtu.be') return u.pathname.slice(1).split('/')[0] || null;
+    if (host === 'youtu.be') return ok(u.pathname.slice(1).split('/')[0]);
     if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-      if (u.pathname === '/watch') return u.searchParams.get('v');
-      const m = u.pathname.match(/^\/(embed|shorts|live)\/([\w-]{6,})/);
+      if (u.pathname === '/watch') return ok(u.searchParams.get('v'));
+      const m = u.pathname.match(/^\/(embed|shorts|live)\/([\w-]{6,20})/);
       if (m) return m[2];
     }
   } catch {

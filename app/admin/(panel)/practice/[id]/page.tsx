@@ -28,7 +28,7 @@ export default async function EditProblemSet({ params, searchParams }: { params:
         <h2 className="font-display text-xl font-bold">Problems ({problems.length})</h2>
         <p className="-mt-3 text-sm text-dusty">Adding a problem after students joined means they must also solve the new one to finish.</p>
         {problems.map((p) => (
-          <div key={p.id} className="rounded-2xl border-2 border-purple/10 p-4">
+          <div key={p.id} className="rounded-2xl border border-violet-line p-4">
             <form action={saveProblem} className="grid gap-3 md:grid-cols-[4rem_1fr_1.4fr_auto] md:items-end">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="problem_set_id" value={s.id} />

@@ -1,8 +1,9 @@
-import { MarketingSite } from '@/components/site/MarketingSite';
-import { getContext } from '@/lib/auth';
+import { PublicShell } from '@/components/site/PublicShell';
+import { Landing } from '@/components/site/Landing';
 
-export default async function HomePage() {
-  const { user, isAdmin } = await getContext();
-  const accountHref = !user ? '/login' : isAdmin ? '/admin' : '/dashboard';
-  return <MarketingSite signedIn={Boolean(user)} accountHref={accountHref} />;
+// Content comes from the database (published version), so render per request.
+export const dynamic = 'force-dynamic';
+
+export default function HomePage() {
+  return <PublicShell onLanding>{(data) => <Landing data={data} />}</PublicShell>;
 }

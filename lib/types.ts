@@ -26,6 +26,7 @@ export type Settings = {
   min_grade: number;
   max_grade: number;
   consent_form_url: string;
+  contact_email: string;
 };
 
 export type SignupQuestion = {

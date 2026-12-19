@@ -399,7 +399,10 @@ export async function saveSettings(f: FormData) {
     if (minG > maxG) fail('The lowest grade must not be above the highest grade.');
     const consent = s(f, 'consent_form_url', 1000);
     if (consent && !isHttpsUrl(consent)) fail('The consent form link must start with https://');
+    const contact = s(f, 'contact_email', 200).toLowerCase();
+    if (contact && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) fail('The contact email does not look right.');
     const row = {
+      ...(contact ? { contact_email: contact } : {}),
       level_medium_points: medium,
       level_advanced_points: advanced,
       min_grade: minG,

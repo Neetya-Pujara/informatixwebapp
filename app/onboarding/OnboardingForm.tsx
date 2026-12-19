@@ -7,13 +7,13 @@ import { Notice } from '@/components/Notice';
 import { PROVINCES } from '@/lib/utils';
 import type { SignupQuestion } from '@/lib/types';
 
-const PRONOUNS = ['she/her', 'she/they', 'they/them', 'he/him', 'he/they'];
+const PRONOUNS = ['she/her', 'they/them', 'she/they'];
 
 function Submit() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className="btn-primary w-full md:w-auto">
-      {pending ? 'Creating your account…' : 'Create my account'}
+      {pending ? 'Creating your account…' : 'Create Beginner Account'}
     </button>
   );
 }
@@ -53,8 +53,8 @@ export function OnboardingForm({
             <label className="label" htmlFor="pronouns">Pronouns<Required /></label>
             <select id="pronouns" name="pronouns" required value={pronoun} onChange={(e) => setPronoun(e.target.value)} className="input">
               <option value="" disabled>Choose…</option>
-              {PRONOUNS.map((p) => <option key={p} value={p}>{p}</option>)}
-              <option value="self">Prefer to self-describe</option>
+              {PRONOUNS.map((p) => <option key={p} value={p}>{p.replace(/(^|\/)([a-z])/g, (_m, s, c) => s + c.toUpperCase())}</option>)}
+              <option value="self">Other</option>
             </select>
             {pronoun === 'self' && (
               <input name="pronouns_self" required maxLength={40} className="input mt-2" placeholder="Your pronouns" aria-label="Your pronouns" />
@@ -96,7 +96,7 @@ export function OnboardingForm({
                     {q.help_text && <p className="help mb-2 mt-0">{q.help_text}</p>}
                     <div className="grid gap-2 sm:grid-cols-2">
                       {q.options.map((opt) => (
-                        <label key={opt} className="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-purple/15 bg-white px-4 py-3 text-sm has-[:checked]:border-pink has-[:checked]:bg-pink-soft">
+                        <label key={opt} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-violet-line bg-white px-4 py-3 text-sm has-[:checked]:border-pink has-[:checked]:bg-pink-soft">
                           <input
                             type={q.kind === 'multi_choice' ? 'checkbox' : 'radio'}
                             name={id} value={opt}
@@ -127,8 +127,8 @@ export function OnboardingForm({
         </fieldset>
       )}
 
-      <fieldset className="rounded-3xl border-2 border-purple bg-sun/50 p-6">
-        <legend className="rounded-full bg-purple px-3 py-1 font-display text-lg font-bold text-cream">For a parent or guardian</legend>
+      <fieldset className="rounded-2xl border border-violet-line bg-sun/50 p-6">
+        <legend className="rounded-full bg-violet px-3 py-1 text-base font-bold text-white">For a parent or guardian</legend>
         <p className="mb-4 mt-2 text-sm text-purple">
           Please read the{' '}
           {consentUrl ? (
@@ -142,7 +142,7 @@ export function OnboardingForm({
           <input type="checkbox" name="parental_consent" required className="mt-1 h-5 w-5 accent-pink" />
           <span>
             I am this student&apos;s parent or guardian. I have read the consent form and I agree to my child having an
-            account on the Informatix Girls platform.
+            Informatix Garden account.
           </span>
         </label>
       </fieldset>
