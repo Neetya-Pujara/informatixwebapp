@@ -9,7 +9,7 @@ The public website (landing page), **Informatix Garden** (the student platform: 
 | Area | URL |
 |---|---|
 | Public website | `/` (Mission, About Us, Informatix Garden, Events & News, Partners, FAQ), `/privacy`, `/highlights/…` (full story of a news or event card) |
-| Student sign up / log in | **Sign Up** and **Log In** pop-ups on the website, or the full `/login` page; then `/onboarding` the first time |
+| Student sign up / log in | **Sign Up** and **Log In** pop-ups on the website, or the full `/login` page (email + password or Google); `/onboarding` the first time; `/reset-password` from a reset email |
 | Informatix Garden | `/dashboard`, `/attend`, `/practice`, `/learn`, `/news`, `/profile` |
 | Admin | `/admin/login` (no sign-up; admins are added by hand, see step 5) |
 | Edit the website | Admin → **Landing page** |
@@ -50,14 +50,17 @@ Supabase may warn that the query contains **destructive operations**. That's exp
 ### 3. Set up sign-in
 In Supabase → **Authentication**:
 
-- **Sign In / Providers → Email:** keep it enabled.
-- **Emails:** sign-in works with Supabase's default email, which contains a sign-in **link** (students should open it on the same device they requested it from). Once SMTP is set up (step 4) you can switch to a typed code, which works across devices. In both the **Confirm signup** and **Magic Link** templates, replace the body with something like:
-  ```html
-  <h2>Your Informatix Garden code</h2>
-  <p>Enter this code to sign in: <strong style="font-size:24px">{{ .Token }}</strong></p>
-  <p>It expires in 1 hour. If you didn't ask for it, you can ignore this email.</p>
-  ```
-- **URL Configuration:** filled in at step 7, once the domain works.
+Students sign up with **email + password** (or Google), confirm their email once, and from then on log in with email + password. "Forgot password?" emails a link to choose a new one.
+
+- **Sign In / Providers → User Signups:** *Allow new users to sign up* **on**, *Confirm email* **on**.
+- **Sign In / Providers → Email:**
+  - *Enable email provider*: on
+  - *Secure email change*, *Secure password change*: on
+  - *Require current password when updating*: **off** (otherwise "Forgot password?" can't work)
+  - *Minimum password length*: **8**; *Password requirements*: **Letters and digits** (the site checks the same rule)
+  - *Enable magic links and email OTP*: off (the site no longer uses email links to log in)
+- **Emails → Templates:** keep the default **Confirm signup** and **Reset password** templates (they contain the link the site needs). Confirmation and reset links work when opened in the same browser the student used on the site.
+- **URL Configuration:** see step 7.
 
 **Google sign-in:**
 1. In [Google Cloud Console](https://console.cloud.google.com), create a project, then go to **Google Auth Platform** (APIs & Services → OAuth consent screen) and set it up:
@@ -73,7 +76,7 @@ In Supabase → **Authentication**:
 ### 4. Email
 Supabase's built-in email only sends a handful of emails per hour: enough for testing, **not for a real cohort**.
 
-**Gmail SMTP** (what we use): Supabase → Authentication → Emails → **SMTP Settings**: host `smtp.gmail.com`, port `465`, username `informatixgirls@gmail.com`, password = a Gmail **app password** (Google Account → turn on 2-Step Verification → Security → App passwords), sender email the same Gmail address, sender name `Informatix Girls`. Gmail allows roughly 500 emails a day. This also unlocks editing the email templates (step 3).
+**Gmail SMTP** (what we use): Supabase → Authentication → Emails → **SMTP Settings**: host `smtp.gmail.com`, port `465`, username `informatixgirls@gmail.com`, password = a Gmail **app password** (Google Account → turn on 2-Step Verification → Security → App passwords), sender email the same Gmail address, sender name `Informatix Girls`. Gmail allows roughly 500 emails a day (sign-up confirmations and password resets).
 
 **Optional later:** to send from an `@informatixgirls.org` address (more trustworthy, less likely to land in spam), verify the domain in [Resend](https://resend.com) (it gives you DNS records to add in GoDaddy), switch Supabase's SMTP settings to Resend, and set `RESEND_API_KEY` and `EMAIL_FROM` in Vercel so the app's own emails (contest invitations, certificate approvals) are sent too. Without Resend the app skips its own emails, and students still get the same message as an in-app notification.
 

@@ -80,7 +80,7 @@ function AuthDialog({ mode, consentUrl, onClose, onSwitch }: { mode: AuthMode; c
             {consentUrl ? <a href={consentUrl} target="_blank" rel="noopener noreferrer" className="underline">consent</a> : 'consent'}. Everyone starts at Beginner.
           </p>
           <ol className="mb-5 mt-4 flex gap-2 text-xs font-bold">
-            <li className="rounded-full bg-brand px-3 py-1.5 text-white">1. Verify email</li>
+            <li className="rounded-full bg-brand px-3 py-1.5 text-white">1. Create account</li>
             <li className="rounded-full bg-violet-soft px-3 py-1.5 text-dusty">2. About you</li>
           </ol>
         </>
