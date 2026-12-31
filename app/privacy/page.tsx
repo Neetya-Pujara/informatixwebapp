@@ -27,12 +27,17 @@ export default function PrivacyPage() {
               <li>First and last name, optional nickname, pronouns, city, country (and province or territory for students in Canada) and grade.</li>
               <li>That a parent or guardian gave consent, and when.</li>
               <li>Answers to our sign-up questions (for example how you heard about us and your daily pace).</li>
-              <li>An optional profile photo.</li>
+              <li>An optional profile photo and an optional LinkedIn profile link.</li>
               <li>Activity on Informatix Garden: events attended, problem sets and lessons completed, points, levels, badges and certificate requests.</li>
             </ul>
 
-            <H2>Why we collect it</H2>
-            <p>To run Informatix Garden: to let students sign in, track progress and points, award badges and certificates, mark event attendance, and contact students about programs they joined. We use the city, country, province and grade answers to understand who we reach and to plan programs.</p>
+            <H2>How we use it</H2>
+            <p>To run Informatix Garden: to let students sign in, track progress and points, award badges and certificates, mark event attendance, and contact students about programs they joined.</p>
+            <p>To show our impact: we use overall figures, such as the number of students, the provinces, territories and countries they come from, their grades and the time spent on the platform, in reports, grant and funding applications, and updates for partners and sponsors.</p>
+            <p>We may publicly share students&apos; names and achievements, such as contest results.</p>
+
+            <H2>Online sessions, photos and videos</H2>
+            <p>Many of our sessions run on video-call platforms such as Google Meet, where other participants can see a student&apos;s display name and, if it is turned on, their camera. Students can keep their camera off. We may take screenshots, photos or short videos at sessions and events and share them on our website, social media or YouTube.</p>
 
             <H2>Who can see it</H2>
             <ul className="list-disc space-y-1 pl-6">
@@ -40,7 +45,10 @@ export default function PrivacyPage() {
               <li><strong className="text-purple">Other students</strong> can only see your leaderboard entry: your nickname (or first name and last initial), photo, points and level. They can never see your email or other details.</li>
               <li><strong className="text-purple">Informatix Girls admins</strong> can see account details to run programs, mark attendance and review certificates.</li>
             </ul>
-            <p>We do not sell student information or share it with advertisers. Data is stored with the services that run our platform: Supabase (database, sign-in and file storage) and Vercel (website hosting). Sign-in emails are sent through our email provider.</p>
+            <p>We do not sell student information or share it with advertisers. Data is stored with the services that run our platform: Supabase (database, sign-in and file storage) and Vercel (website hosting), which may store it in Canada or other countries. Sign-in emails are sent through our email provider.</p>
+
+            <H2>Keeping information secure</H2>
+            <p>We take reasonable steps to protect information, but no website or online service can be guaranteed to be completely secure. To the fullest extent permitted by law, Informatix Girls and its volunteers are not responsible for loss or harm resulting from unauthorized access to information, or from events outside our reasonable control, such as a problem at one of the services that host our platform.</p>
 
             <H2>Parents and guardians</H2>
             <p>A parent or guardian must confirm consent before a student account is created. A parent or guardian can contact us at any time to see, correct or delete their child&apos;s information.</p>
