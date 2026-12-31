@@ -117,7 +117,7 @@ An admin email can't also be used as a student account. To remove an admin: `del
 ### 7. Point sign-in at the new address
 1. **Supabase** → Authentication → **URL Configuration** (sign-in links won't work until you do this):
    - *Site URL*: `https://informatixgirls.org`
-   - *Redirect URLs*: `https://informatixgirls.org/auth/callback`. Keep `https://informatixwebapp.vercel.app/auth/callback` too if you still test on the Vercel address, and add `http://localhost:3000/auth/callback` if you'll run the site on your own computer.
+   - *Redirect URLs*: `https://informatixgirls.org/auth/callback` (sign-up confirmations and Google) and `https://informatixgirls.org/auth/callback/reset` (password resets). Keep the matching two vercel.app addresses too if you still test on the Vercel address, and add `http://localhost:3000/auth/callback` if you'll run the site on your own computer.
 2. **Google sign-in: verify the domain and publish.**
    - In [Google Search Console](https://search.google.com/search-console) → Add property → **Domain** → `informatixgirls.org`. Google gives you a **TXT** record: add it in GoDaddy DNS (type TXT, name `@`, value as given), then click Verify. Use the same Google account that owns the Google Cloud project.
    - Google Cloud → Google Auth Platform → **Branding**: homepage `https://informatixgirls.org`, privacy policy `https://informatixgirls.org/privacy`, authorized domain `informatixgirls.org`. Read the privacy page first; parents will see it.

@@ -1,23 +1,23 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { linkFailed } from '@/lib/authLinks';
 
-// Google sign-in, sign-up confirmation links and password-reset links all
-// return here with a one-time code. A reset is recognised by the short-lived
-// cookie the "Forgot password?" form sets in this browser.
-export async function GET(request: NextRequest) {
+// Google sign-in and sign-up confirmation links come back here.
+//
+// A confirmation link works in two steps: Supabase confirms the email (always,
+// on any device), then sends the browser here with a one-time code to sign it
+// in. That second step only works in the browser where the student signed up.
+// So if the code arrives but can't be used, the email IS confirmed: we say so
+// and ask them to log in. Only a link Supabase rejected gets a warning.
+export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
+  if (linkFailed(searchParams)) return NextResponse.redirect(`${origin}/login?notice=confirm_expired`);
+
   const code = searchParams.get('code');
-  const isReset = request.cookies.get('ig_pw_reset')?.value === '1';
+  if (!code) return NextResponse.redirect(`${origin}/login?notice=link`);
 
-  let dest = `${origin}/login?error=callback`;
-  if (code) {
-    const supabase = createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) dest = isReset ? `${origin}/reset-password` : `${origin}/dashboard`;
-  }
-  if (isReset && !dest.endsWith('/reset-password')) dest = `${origin}/login?error=reset`;
-
-  const res = NextResponse.redirect(dest);
-  if (isReset) res.cookies.set('ig_pw_reset', '', { path: '/', maxAge: 0 });
-  return res;
+  const supabase = createClient();
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (!error) return NextResponse.redirect(`${origin}/dashboard`);
+  return NextResponse.redirect(`${origin}/login?notice=confirmed`);
 }

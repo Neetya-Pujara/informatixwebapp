@@ -15,11 +15,6 @@ export function passwordProblem(pw: string): string | null {
   return null;
 }
 
-/** Set before asking for a reset email; /auth/callback reads it to open the new-password page. */
-function markResetRequested() {
-  document.cookie = `ig_pw_reset=1; Max-Age=3600; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-}
-
 function GoogleButton({ busy, onClick }: { busy: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} disabled={busy} className="btn w-full border border-violet-edge bg-white py-3 text-purple hover:border-violet">
@@ -115,8 +110,8 @@ export function AuthForm({ mode, initialError, initialInfo, onSwitch }: {
     e.preventDefault();
     reset();
     setBusy(true);
-    markResetRequested();
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: callback() });
+    // Reset links come back to their own address so the site knows what they are.
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${callback()}/reset` });
     setBusy(false);
     if (error?.status === 429) return setError('Too many emails requested. Please wait a few minutes and try again.');
     setView('sent');
