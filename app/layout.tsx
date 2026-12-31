@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: { default: 'Informatix Girls', template: '%s · Informatix Girls' },
   description:
-    'A free, youth-led initiative empowering girls and gender-diverse students in Grades 6–12 across Canada to discover computer science and competitive programming.',
+    'A free, youth-led initiative empowering girls and gender-diverse students in Grades 6–12, in Canada and around the world, to discover computer science and competitive programming.',
   openGraph: {
     title: 'Informatix Girls',
     description: 'Free workshops, competitions, mentorship and Informatix Garden, our learning platform, for girls and gender-diverse students in Grades 6–12.',

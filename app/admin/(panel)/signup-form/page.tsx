@@ -51,7 +51,7 @@ export default async function SignupFormAdmin({ searchParams }: { searchParams: 
   return (
     <div className="max-w-4xl">
       <AdminHeader title="Sign-up form"
-        intro="Extra questions students answer when they create an account. Name, pronouns, city, province, grade and parental consent are always asked, because eligibility depends on them." />
+        intro="Extra questions students answer when they create an account. Name, pronouns, city, country (and province for Canada), grade and parental consent are always asked, because eligibility depends on them." />
       <Flash sp={searchParams} />
       <p className="mb-6 text-sm text-dusty">Grade range, blocked pronouns and the consent form link are in <Link href="/admin/settings" className="link">Settings</Link>. Answers already given are kept if you edit or delete a question.</p>
 

@@ -42,7 +42,7 @@ export const landingDefaults = {
     partners: {
       label: 'Partners & Sponsors',
       badge: 'Schools, Libraries & Sponsors',
-      copy: 'Collaborate with Informatix Girls to host coding workshops, guest speaker sessions, and community initiatives across Canada.',
+      copy: 'Collaborate with Informatix Girls to host coding workshops, guest speaker sessions, and community initiatives in Canada and around the world.',
       cta: 'Support Informatix Girls',
     },
   },
@@ -55,7 +55,7 @@ export const landingDefaults = {
     stats: [
       { value: '100%', label: 'Free Access', text: 'Workshops, courses, and problem sets with zero cost barriers.' },
       { value: 'Gr 6–12', label: 'Structured Growth', text: 'Progress from Beginner to Medium and Advanced at your pace.' },
-      { value: '40+', label: 'Students across Canada', text: 'Learning, practising and competing together.' },
+      { value: '40+', label: 'Students in Canada and beyond', text: 'Learning, practising and competing together.' },
       { value: '20+', label: 'Executives & volunteers', text: 'A youth-led team running workshops, courses and events.' },
     ],
   },

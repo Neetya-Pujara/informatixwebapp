@@ -16,7 +16,7 @@ export default function PrivacyPage() {
               <p className="mt-2 text-sm">Last updated: December 2026</p>
             </div>
 
-            <p>Informatix Girls is a free, youth-led program for girls and gender-diverse students in Grades 6 to 12 across Canada. This page explains what we collect when someone visits our website or creates an Informatix Garden account, why we collect it, and who can see it.</p>
+            <p>Informatix Girls is a free, youth-led program for girls and gender-diverse students in Grades 6 to 12, in Canada and around the world. This page explains what we collect when someone visits our website or creates an Informatix Garden account, why we collect it, and who can see it.</p>
 
             <H2>Visiting the website</H2>
             <p>You can read our website without an account. We do not use advertising or tracking cookies. Videos on the site come from YouTube and only load when you press play; YouTube&apos;s own privacy policy applies to videos you watch.</p>
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             <H2>What we collect when a student creates an account</H2>
             <ul className="list-disc space-y-1 pl-6">
               <li>Email address (to sign in and to send program emails). If you sign in with Google, we receive your email address and name from Google.</li>
-              <li>First and last name, optional nickname, pronouns, city, province and grade.</li>
+              <li>First and last name, optional nickname, pronouns, city, country (and province or territory for students in Canada) and grade.</li>
               <li>That a parent or guardian gave consent, and when.</li>
               <li>Answers to our sign-up questions (for example how you heard about us and your daily pace).</li>
               <li>An optional profile photo.</li>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
             </ul>
 
             <H2>Why we collect it</H2>
-            <p>To run Informatix Garden: to let students sign in, track progress and points, award badges and certificates, mark event attendance, and contact students about programs they joined. We use the city, province and grade answers to understand who we reach and to plan programs.</p>
+            <p>To run Informatix Garden: to let students sign in, track progress and points, award badges and certificates, mark event attendance, and contact students about programs they joined. We use the city, country, province and grade answers to understand who we reach and to plan programs.</p>
 
             <H2>Who can see it</H2>
             <ul className="list-disc space-y-1 pl-6">

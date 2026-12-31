@@ -1,5 +1,6 @@
 import { requireAdmin } from '@/lib/auth';
 import type { Profile } from '@/lib/types';
+import { splitLocation } from '@/lib/countries';
 
 // Spreadsheet apps run cells starting with = + - @ as formulas; prefix them so they show as text.
 function cell(v: unknown) {
@@ -13,12 +14,12 @@ export async function GET() {
   const { data } = await supabase.from('profiles').select('*').order('created_at');
   const rows = (data ?? []) as Profile[];
   const questions = Array.from(new Set(rows.flatMap((r) => (r.signup_answers ?? []).map((a) => a.question))));
-  const header = ['First name', 'Last name', 'Nickname', 'Email', 'Pronouns', 'Grade', 'City', 'Province', 'Points', 'Level', 'Parental consent', 'Joined', ...questions];
+  const header = ['First name', 'Last name', 'Nickname', 'Email', 'Pronouns', 'Grade', 'City', 'Province / territory', 'Country', 'Points', 'Level', 'Parental consent', 'Joined', ...questions];
   const lines = [header.map(cell).join(',')];
   for (const r of rows) {
     const byQ = new Map((r.signup_answers ?? []).map((a) => [a.question, a.answer]));
     lines.push([
-      r.first_name, r.last_name, r.nickname, r.email, r.pronouns, r.grade, r.city, r.province, r.points, r.level,
+      r.first_name, r.last_name, r.nickname, r.email, r.pronouns, r.grade, r.city, splitLocation(r.province).province, splitLocation(r.province).country, r.points, r.level,
       r.parental_consent ? 'yes' : 'no', r.created_at, ...questions.map((q) => byQ.get(q)),
     ].map(cell).join(','));
   }

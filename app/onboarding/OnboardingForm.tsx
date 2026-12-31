@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { completeOnboarding, type OnboardingState } from './actions';
 import { Notice } from '@/components/Notice';
-import { PROVINCES } from '@/lib/utils';
+import { COUNTRIES, CANADIAN_PROVINCES } from '@/lib/countries';
 import type { SignupQuestion } from '@/lib/types';
 
 const PRONOUNS = ['she/her', 'they/them', 'she/they'];
@@ -27,6 +27,7 @@ export function OnboardingForm({
 }: { email: string; questions: SignupQuestion[]; consentUrl: string; defaultFirst: string; defaultLast: string }) {
   const [state, action] = useFormState<OnboardingState, FormData>(completeOnboarding, {});
   const [pronoun, setPronoun] = useState('');
+  const [country, setCountry] = useState('');
 
   return (
     <form action={action} className="space-y-8">
@@ -65,20 +66,30 @@ export function OnboardingForm({
             <input id="city" name="city" required maxLength={80} className="input" autoComplete="address-level2" />
           </div>
           <div>
-            <label className="label" htmlFor="province">Province or territory<Required /></label>
-            <select id="province" name="province" required defaultValue="" className="input">
+            <label className="label" htmlFor="country">Country<Required /></label>
+            <select id="country" name="country" required value={country} onChange={(e) => setCountry(e.target.value)} className="input" autoComplete="country-name">
               <option value="" disabled>Choose…</option>
-              {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+              <option value="Canada">Canada</option>
+              <option disabled>──────────</option>
+              {COUNTRIES.filter((c) => c !== 'Canada').map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
+          {country === 'Canada' && (
+            <div>
+              <label className="label" htmlFor="province">Province or territory<Required /></label>
+              <select id="province" name="province" required defaultValue="" className="input" autoComplete="address-level1">
+                <option value="" disabled>Choose…</option>
+                {CANADIAN_PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+              </select>
+            </div>
+          )}
           <div>
             <label className="label" htmlFor="grade">Grade (this school year)<Required /></label>
-            <select id="grade" name="grade" required defaultValue="" className="input">
+            <select id="grade" name="grade" required defaultValue="" className="input" aria-describedby="grade-help">
               <option value="" disabled>Choose…</option>
-              <option value="5">Grade 5 or below</option>
               {[6, 7, 8, 9, 10, 11, 12].map((g) => <option key={g} value={g}>Grade {g}</option>)}
-              <option value="13">Finished high school</option>
             </select>
+            <p id="grade-help" className="help">Or the equivalent in your country.</p>
           </div>
         </div>
       </fieldset>

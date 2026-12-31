@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isHttpsUrl } from '@/lib/utils';
 import type { SignupQuestion } from '@/lib/types';
+import { locationFromForm } from '@/lib/countries';
 
 export type OnboardingState = { error?: string };
 
@@ -45,13 +46,16 @@ export async function completeOnboarding(_prev: OnboardingState, form: FormData)
   const pronounChoice = String(form.get('pronouns') ?? '');
   const pronouns = pronounChoice === 'self' ? String(form.get('pronouns_self') ?? '').trim() : pronounChoice;
 
+  const location = locationFromForm(String(form.get('country') ?? ''), String(form.get('province') ?? ''));
+  if (!location) return { error: 'Please choose your country (and province or territory if you live in Canada).' };
+
   const { data: result, error } = await supabase.rpc('complete_onboarding', {
     p_first_name: String(form.get('first_name') ?? ''),
     p_last_name: String(form.get('last_name') ?? ''),
     p_nickname: String(form.get('nickname') ?? ''),
     p_pronouns: pronouns,
     p_city: String(form.get('city') ?? ''),
-    p_province: String(form.get('province') ?? ''),
+    p_province: location, // stored as "Ontario, Canada" or the country name
     p_grade: Number(form.get('grade') ?? 0),
     p_parental_consent: form.get('parental_consent') === 'on',
     p_answers: answers,
