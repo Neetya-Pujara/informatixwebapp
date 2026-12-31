@@ -95,7 +95,7 @@ export const landingDefaults = {
         ],
         calloutTag: 'INFORMATIX GARDEN HUB',
         calloutTitle: 'Grow at Your Own Pace',
-        calloutText: 'Every student starts at Beginner and levels up through points earned from practice sets, workshops, and contests.',
+        calloutText: 'Every student levels up through points earned from practice sets, workshops, and contests.',
         calloutCta: 'Explore Garden →',
         photo: '',
         photoAlt: '',

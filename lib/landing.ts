@@ -20,7 +20,7 @@ const FALLBACK_PARTNERS: Partner[] = [
   { id: 'p3', name: 'CodeHER Competition', description: 'Encouraging algorithmic thinking, friendly contest spirit, and hands-on coding challenges.', logo_url: '/images/partner-codeher.png', website_url: null },
 ];
 const FALLBACK_FAQS: Faq[] = [
-  { id: 'q1', question: 'Who can join Informatix Girls?', answer: 'Informatix Garden is open to girls and gender-diverse students in Grades 6 through 12, with parent or guardian consent. Everyone starts at the Beginner level—no prior coding or competitive programming experience is needed.' },
+  { id: 'q1', question: 'Who can join Informatix Girls?', answer: 'Informatix Garden is open to girls and gender-diverse students in Grades 6 through 12, with parent or guardian consent. No prior coding or competitive programming experience is needed.' },
   { id: 'q2', question: 'What is Informatix Garden?', answer: 'Informatix Girls is the nonprofit that runs workshops, webinars and programs across Canada; Informatix Garden is our interactive student learning platform with video lessons, DMOJ and LeetCode problem sets, contests, points, levels and badges.' },
   { id: 'q3', question: 'How much time do I need to commit each day?', answer: 'During sign-up you choose a pace: Easy (30 mins/day), Medium (1 hour/day), or Challenge (2 hours/day). You can adjust as school and extracurriculars change.' },
   { id: 'q4', question: 'How do parental consent and student privacy work?', answer: 'During registration, a parent or guardian reads the linked consent form and confirms approval before the account is created. Student email addresses are only visible to the student and Informatix Girls admins.' },

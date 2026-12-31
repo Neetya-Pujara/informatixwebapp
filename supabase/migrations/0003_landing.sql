@@ -284,7 +284,7 @@ insert into public.partners (name, description, logo_url, position) values
   ('CodeHER Competition', 'Encouraging algorithmic thinking, friendly contest spirit, and hands-on coding challenges.', '/images/partner-codeher.png', 3);
 
 insert into public.faqs (question, answer, position) values
-  ('Who can join Informatix Girls?', 'Informatix Garden is open to girls and gender-diverse students in Grades 6 through 12, with parent or guardian consent. Everyone starts at the Beginner level—no prior coding or competitive programming experience is needed.', 1),
+  ('Who can join Informatix Girls?', 'Informatix Garden is open to girls and gender-diverse students in Grades 6 through 12, with parent or guardian consent. No prior coding or competitive programming experience is needed.', 1),
   ('What is Informatix Garden?', 'Informatix Girls is the nonprofit that runs workshops, webinars and programs across Canada; Informatix Garden is our interactive student learning platform with video lessons, DMOJ and LeetCode problem sets, contests, points, levels and badges.', 2),
   ('How much time do I need to commit each day?', 'During sign-up you choose a pace: Easy (30 mins/day), Medium (1 hour/day), or Challenge (2 hours/day). You can adjust as school and extracurriculars change.', 3),
   ('How do parental consent and student privacy work?', 'During registration, a parent or guardian reads the linked consent form and confirms approval before the account is created. Student email addresses are only visible to the student and Informatix Girls admins.', 4),

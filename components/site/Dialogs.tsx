@@ -77,7 +77,7 @@ function AuthDialog({ mode, consentUrl, onClose, onSwitch }: { mode: AuthMode; c
           <p className="mt-2 text-sm leading-relaxed text-dusty">Whether you&apos;re completely new to programming or ready for your next challenge, there&apos;s a place for you at Informatix Girls.</p>
           <p className="mt-4 rounded-xl bg-violet-soft px-4 py-3 text-sm font-semibold text-violet">
             Open to girls and gender-diverse students in Grades 6–12, with parent or guardian{' '}
-            {consentUrl ? <a href={consentUrl} target="_blank" rel="noopener noreferrer" className="underline">consent</a> : 'consent'}. Everyone starts at Beginner.
+            {consentUrl ? <a href={consentUrl} target="_blank" rel="noopener noreferrer" className="underline">consent</a> : 'consent'}.
           </p>
           <ol className="mb-5 mt-4 flex gap-2 text-xs font-bold">
             <li className="rounded-full bg-brand px-3 py-1.5 text-white">1. Create account</li>

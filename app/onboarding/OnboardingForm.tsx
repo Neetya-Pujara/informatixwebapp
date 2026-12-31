@@ -13,7 +13,7 @@ function Submit() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className="btn-primary w-full md:w-auto">
-      {pending ? 'Creating your account…' : 'Create Beginner Account'}
+      {pending ? 'Creating your account…' : 'Create My Account'}
     </button>
   );
 }
